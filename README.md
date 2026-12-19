@@ -189,19 +189,19 @@ npm start
 
 ## Screenshots / Demo
 
-> Add screenshots or a short demo recording here before final submission.
+### Task dashboard / list view
 
-Suggested screenshots to include:
-- Task dashboard/list view (with stats and filters)
-- New/Edit task form
-- A filtered view (e.g., In progress / High priority)
-- Example validation or error state
+![TaskPilot dashboard and task list](./docs/screenshots/dashboard.png)
 
-Example markdown:
-```md
-![Task Dashboard](./docs/screenshots/dashboard.png)
-![Task Form](./docs/screenshots/task-form.png)
-```
+### Create / edit task form
+
+![TaskPilot task form](./docs/screenshots/task-form.png)
+
+### Filtered view (In progress)
+
+![TaskPilot filtered task list](./docs/screenshots/filtered-tasks.png)
+
+> The screenshots above were captured with sample data in a local development environment.
 
 ## Testing & Validation Performed
 
