@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import Icon from './Icon.jsx';
 
 const STATUS_LABELS = {
   todo: 'To do',
@@ -28,36 +29,42 @@ function isOverdue(task) {
   return due < today;
 }
 
-function TaskCard({ task, onStatusChange, onDelete }) {
+function TaskCard({ task, onStatusChange, onDelete, compact = false }) {
   const overdue = isOverdue(task);
 
   return (
-    <article className={`task-card ${task.status === 'done' ? 'is-done' : ''}`}>
+    <article className={`task-card priority-${task.priority} ${task.status === 'done' ? 'is-done' : ''} ${compact ? 'compact' : ''}`}>
       <div className="task-card-top">
         <div className="task-badges">
           <span className={`badge badge-status status-${task.status}`}>
             {STATUS_LABELS[task.status] || task.status}
           </span>
           <span className={`badge badge-priority priority-${task.priority}`}>
-            {PRIORITY_LABELS[task.priority] || task.priority} priority
+            {PRIORITY_LABELS[task.priority] || task.priority}
           </span>
           {task.category ? <span className="badge badge-category">{task.category}</span> : null}
-          {overdue ? <span className="badge badge-overdue">Overdue</span> : null}
+          {overdue ? <span className="badge badge-overdue"><Icon name="alert" size={12} /> Overdue</span> : null}
         </div>
       </div>
 
       <h3 className="task-title">{task.title}</h3>
-      <p className="task-desc">
-        {task.description ? task.description : <span className="muted">No description provided.</span>}
-      </p>
+      {!compact ? (
+        <p className="task-desc">
+          {task.description ? task.description : <span className="muted">No description provided.</span>}
+        </p>
+      ) : null}
 
       <div className="task-meta">
         <span className={`task-due ${overdue ? 'overdue-text' : ''}`}>
-          <span className="meta-label">Due:</span> {formatDate(task.dueDate)}
+          <Icon name="calendar" size={14} />
+          <span className="meta-label">Due</span> {formatDate(task.dueDate)}
         </span>
-        <span className="task-created muted">
-          Created {formatDate(task.createdAt)}
-        </span>
+        {!compact ? (
+          <span className="task-created muted">
+            <Icon name="clock" size={14} />
+            Created {formatDate(task.createdAt)}
+          </span>
+        ) : null}
       </div>
 
       <div className="task-actions">
@@ -76,11 +83,22 @@ function TaskCard({ task, onStatusChange, onDelete }) {
         </label>
 
         <div className="task-actions-right">
-          <Link to={`/tasks/${task._id}/edit`} className="btn btn-secondary btn-sm">
-            Edit
+          <Link
+            to={`/tasks/${task._id}/edit`}
+            className="icon-btn"
+            title="Edit task"
+            aria-label={`Edit ${task.title}`}
+          >
+            <Icon name="edit" size={16} />
           </Link>
-          <button type="button" className="btn btn-danger btn-sm" onClick={() => onDelete(task)}>
-            Delete
+          <button
+            type="button"
+            className="icon-btn danger"
+            onClick={() => onDelete(task)}
+            title="Delete task"
+            aria-label={`Delete ${task.title}`}
+          >
+            <Icon name="trash" size={16} />
           </button>
         </div>
       </div>

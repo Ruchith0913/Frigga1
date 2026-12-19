@@ -1,6 +1,6 @@
 # TaskPilot
 
-TaskPilot is a small full-stack MERN task tracker for managing personal or project tasks in one place. It helps users capture work, track progress, and spot overdue or upcoming items through a simple dashboard and task workflow.
+TaskPilot is a full-stack MERN task management dashboard for personal or project work. It helps users capture tasks, move them through a Kanban workflow, and spot overdue or upcoming items through a visual dashboard.
 
 This project was built as a practical MERN assessment submission.
 
@@ -11,12 +11,15 @@ When tasks are scattered across notes and messages, it is easy to lose track of 
 ## Features
 
 - **Create tasks** with title, description, status, priority, category, and due date.
-- **View tasks** in a clean card/list view with key details.
-- **Edit tasks** and update task information.
-- **Quick status updates** directly from the task list (`To do`, `In progress`, `Done`).
-- **Delete tasks** with a confirmation prompt.
+- **View tasks** in a responsive card/list view with key details and priority indicators.
+- **Kanban board view** with `To do`, `In progress`, and `Done` columns for a workflow-style overview.
+- **Edit tasks** and update task information through a validated form.
+- **Quick status updates** directly from task cards or board cards.
+- **Delete tasks** with a confirmation prompt and icon-based actions.
 - **Search and filters** by text, status, priority, and sort order (newest, oldest, due date).
 - **Dashboard summary** showing total, to-do, in-progress, done, overdue, and due-soon counts.
+- **Insights panel** with completion rate, priority mix, upcoming deadlines, and recently added tasks.
+- **Light/dark theme toggle** with the preference saved in browser storage.
 - **Validation & error handling** on both client and server (required fields, invalid IDs/dates, API errors).
 - **User-friendly states** for loading, empty results, and server/network errors.
 
@@ -50,16 +53,21 @@ Frigga1/
 │       ├── api/
 │       │   └── tasks.js        # API client (fetch wrappers)
 │       ├── components/
-│       │   ├── StatsBar.jsx    # Dashboard summary cards
-│       │   ├── TaskCard.jsx    # Task display + actions
-│       │   └── TaskFilters.jsx # Search/filter/sort controls
+│       │   ├── Icon.jsx            # Reusable inline SVG icons
+│       │   ├── Sidebar.jsx         # Responsive sidebar navigation + theme toggle
+│       │   ├── StatsBar.jsx        # Dashboard summary cards
+│       │   ├── TaskCard.jsx        # Task display + actions
+│       │   ├── TaskFilters.jsx     # Search/filter/sort controls
+│       │   ├── KanbanBoard.jsx     # Three-column workflow board
+│       │   ├── InsightsPanel.jsx   # Progress, priority, deadlines, activity
+│       │   └── ProgressRing.jsx    # CSS completion indicator
 │       ├── pages/
-│       │   ├── TaskListPage.jsx    # Main task list + dashboard
+│       │   ├── TaskListPage.jsx    # Dashboard + list/board views
 │       │   ├── TaskFormPage.jsx    # Create/edit task form
 │       │   └── NotFoundPage.jsx    # 404 page
 │       ├── App.jsx             # Routes and layout
 │       ├── main.jsx            # React entry point
-│       └── index.css           # Styles
+│       └── index.css           # Responsive light/dark theme styles
 ├── server/                     # Express backend
 │   ├── .env.example
 │   ├── package.json
@@ -199,9 +207,9 @@ npm start
 
 ![TaskPilot task form](./docs/screenshots/task-form.png)
 
-### Filtered view (In progress)
+### Kanban board view
 
-![TaskPilot filtered task list](./docs/screenshots/filtered-tasks.png)
+![TaskPilot Kanban board](./docs/screenshots/board.png)
 
 > The screenshots above were captured with sample data in a local development environment.
 

@@ -1,40 +1,44 @@
-import { NavLink, Route, Routes } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Sidebar from './components/Sidebar.jsx';
 import TaskListPage from './pages/TaskListPage.jsx';
 import TaskFormPage from './pages/TaskFormPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('taskpilot-theme') || 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('taskpilot-theme', theme);
+    } catch {
+      // Storage can be unavailable in private browsing; the theme still works for this session.
+    }
+  }, [theme]);
+
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="topbar-inner">
-          <NavLink to="/" className="brand" end>
-            <span className="brand-mark">TP</span>
-            <span className="brand-name">TaskPilot</span>
-          </NavLink>
-          <nav className="nav">
-            <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-              Tasks
-            </NavLink>
-            <NavLink to="/tasks/new" className={({ isActive }) => (isActive ? 'nav-link nav-cta active' : 'nav-link nav-cta')}>
-              + New Task
-            </NavLink>
-          </nav>
-        </div>
-      </header>
+    <div className="app-shell">
+      <Sidebar theme={theme} onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))} />
 
-      <main className="main">
-        <Routes>
-          <Route path="/" element={<TaskListPage />} />
-          <Route path="/tasks/new" element={<TaskFormPage mode="create" />} />
-          <Route path="/tasks/:id/edit" element={<TaskFormPage mode="edit" />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-
-      <footer className="footer">
-        <p>TaskPilot &middot; A simple MERN task tracker</p>
-      </footer>
+      <div className="workspace">
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<TaskListPage view="list" />} />
+            <Route path="/board" element={<TaskListPage view="board" />} />
+            <Route path="/tasks/new" element={<TaskFormPage mode="create" />} />
+            <Route path="/tasks/:id/edit" element={<TaskFormPage mode="edit" />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <footer className="footer">TaskPilot &middot; Built with React, Express and MongoDB</footer>
+      </div>
     </div>
   );
 }

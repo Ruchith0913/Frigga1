@@ -1,19 +1,25 @@
-function StatsBar({ stats }) {
-  const items = [
-    { label: 'Total', value: stats.total, tone: 'neutral' },
-    { label: 'To do', value: stats.todo, tone: 'todo' },
-    { label: 'In progress', value: stats.inProgress, tone: 'progress' },
-    { label: 'Done', value: stats.done, tone: 'done' },
-    { label: 'Overdue', value: stats.overdue, tone: 'danger' },
-    { label: 'Due soon', value: stats.dueSoon, tone: 'warn' },
-  ];
+import Icon from './Icon.jsx';
 
+const ITEMS = [
+  { key: 'total', label: 'Total tasks', note: 'All tracked', icon: 'layers', tone: 'neutral' },
+  { key: 'todo', label: 'To do', note: 'Not started', icon: 'list', tone: 'todo' },
+  { key: 'inProgress', label: 'In progress', note: 'Active work', icon: 'clock', tone: 'progress' },
+  { key: 'done', label: 'Done', note: 'Completed', icon: 'check', tone: 'done' },
+  { key: 'overdue', label: 'Overdue', note: 'Needs attention', icon: 'alert', tone: 'danger' },
+  { key: 'dueSoon', label: 'Due soon', note: 'Next 7 days', icon: 'fire', tone: 'warn' },
+];
+
+function StatsBar({ stats }) {
   return (
     <div className="stats-bar" aria-label="Task summary">
-      {items.map((item) => (
-        <div key={item.label} className={`stat-card tone-${item.tone}`}>
-          <div className="stat-value">{item.value ?? 0}</div>
-          <div className="stat-label">{item.label}</div>
+      {ITEMS.map((item) => (
+        <div key={item.key} className={`stat-card tone-${item.tone}`}>
+          <div className="stat-top">
+            <span className="stat-icon"><Icon name={item.icon} size={18} /></span>
+            <strong className="stat-value">{stats[item.key] ?? 0}</strong>
+          </div>
+          <span className="stat-label">{item.label}</span>
+          <span className="stat-note">{item.note}</span>
         </div>
       ))}
     </div>

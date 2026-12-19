@@ -1,3 +1,5 @@
+import Icon from './Icon.jsx';
+
 const STATUSES = [
   { value: '', label: 'All statuses' },
   { value: 'todo', label: 'To do' },
@@ -25,14 +27,17 @@ function TaskFilters({ filters, onChange, onReset }) {
     <div className="filters">
       <div className="filter-group filter-search">
         <label className="label" htmlFor="search">Search</label>
-        <input
-          id="search"
-          className="input"
-          type="search"
-          placeholder="Search title, description, category..."
-          value={filters.search}
-          onChange={handle('search')}
-        />
+        <div className="search-field">
+          <span className="search-icon"><Icon name="search" size={16} /></span>
+          <input
+            id="search"
+            className="input"
+            type="search"
+            placeholder="Search title, description, category..."
+            value={filters.search}
+            onChange={handle('search')}
+          />
+        </div>
       </div>
 
       <div className="filter-group">
@@ -65,7 +70,8 @@ function TaskFilters({ filters, onChange, onReset }) {
       <div className="filter-group filter-actions">
         <label className="label" aria-hidden="true">&nbsp;</label>
         <button type="button" className="btn btn-secondary" onClick={onReset}>
-          Clear filters
+          <Icon name="refresh" size={15} />
+          Clear
         </button>
       </div>
     </div>
