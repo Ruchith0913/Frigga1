@@ -164,6 +164,8 @@ npm run dev
 ```
 The API runs at `http://localhost:5000`.
 
+> If MongoDB is not installed locally and you do not want to use Atlas yet, run `npm run dev:memory` instead. This starts a temporary in-memory MongoDB, seeds a few sample tasks, and lets the full app work locally. Data resets when the process stops.
+
 ### Terminal 2 — Frontend
 ```bash
 cd client
