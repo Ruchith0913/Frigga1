@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 const taskRoutes = require('./routes/taskRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
@@ -9,13 +10,40 @@ dotenv.config();
 
 const app = express();
 
-const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
-app.use(
-  cors({
-    origin: clientOrigin,
-  })
-);
+// Allow configuring one or more origins via comma-separated CLIENT_ORIGIN.
+// Default to allowing requests so same-origin Vercel deployments and local
+// development work without extra setup.
+const configuredOrigin = process.env.CLIENT_ORIGIN;
+const origin = configuredOrigin
+  ? configuredOrigin.split(',').map((s) => s.trim()).filter(Boolean)
+  : true;
+app.use(cors({ origin }));
 app.use(express.json({ limit: '100kb' }));
+
+// Ensure MongoDB is connected for every request. This supports serverless
+// runtimes (where the app is imported, not started with app.listen()) while
+// staying a no-op when a connection already exists (local dev/tests).
+let dbReady;
+const ensureDB = async () => {
+  if (mongoose.connection.readyState === 1) return;
+  if (!dbReady) {
+    dbReady = connectDB().catch((error) => {
+      // Allow the next request to retry if the initial connection fails.
+      dbReady = null;
+      throw error;
+    });
+  }
+  return dbReady;
+};
+
+app.use(async (req, res, next) => {
+  try {
+    await ensureDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'TaskPilot API is running' });
@@ -33,7 +61,7 @@ const PORT = process.env.PORT || 5000;
 if (require.main === module) {
   const startServer = async () => {
     try {
-      await connectDB();
+      await ensureDB();
       app.listen(PORT, () => {
         console.log(`Server running on http://localhost:${PORT}`);
       });

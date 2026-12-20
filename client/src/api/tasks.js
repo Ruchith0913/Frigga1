@@ -1,4 +1,8 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+// In local Vite dev, default to the local Express server.
+// In production (Vercel), default to same-origin /api which is routed to the
+// backend service by vercel.json rewrites. VITE_API_URL can override either.
+const DEFAULT_API_BASE = import.meta.env.DEV ? 'http://localhost:5000/api' : '/api';
+const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API_BASE).replace(/\/$/, '');
 
 async function request(path, options = {}) {
   let response;
